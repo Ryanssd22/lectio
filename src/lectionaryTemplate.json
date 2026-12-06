@@ -858,7 +858,7 @@
         "rawReading": "2 Pet 3:8-14",
         "reading": [
           {
-            "book": "2 Pet",
+            "book": "2 PETER",
             "verses": [
               {
                 "chapter": 3,
@@ -1494,7 +1494,7 @@
         "rawReading": "Phil 1:4-6, 8-11",
         "reading": [
           {
-            "book": "PHILEMON",
+            "book": "PHILIPPIANS",
             "verses": [
               {
                 "chapter": 1,
@@ -1630,7 +1630,7 @@
         "rawReading": "Phil 4:4-7",
         "reading": [
           {
-            "book": "PHILEMON",
+            "book": "PHILIPPIANS",
             "verses": [
               {
                 "chapter": 4,
@@ -2497,19 +2497,19 @@
                 }
               },
               {
-                "chapter": 9,
+                "chapter": 10,
                 "verse": 5
               },
               {
-                "chapter": 9,
+                "chapter": 10,
                 "verse": 6
               },
               {
-                "chapter": 9,
+                "chapter": 10,
                 "verse": 7
               },
               {
-                "chapter": 9,
+                "chapter": 10,
                 "verse": 8
               }
             ]
@@ -10462,7 +10462,7 @@
         "rawReading": "2 Kgs 4:8-11, 14-16a",
         "reading": [
           {
-            "book": "2Kgs",
+            "book": "2 KINGS",
             "verses": [
               {
                 "chapter": 4,
@@ -11094,7 +11094,7 @@
         "rawReading": "1 Kgs 3:5, 7-12",
         "reading": [
           {
-            "book": "1Kgs",
+            "book": "1 KINGS",
             "verses": [
               {
                 "chapter": 3,
@@ -11362,7 +11362,7 @@
         "rawReading": "1 Kgs 19:9a, 11-13a",
         "reading": [
           {
-            "book": "1Kgs",
+            "book": "1 KINGS",
             "verses": [
               {
                 "chapter": 19,
@@ -12234,7 +12234,7 @@
         "rawReading": "Phil 1:20c-24, 27a",
         "reading": [
           {
-            "book": "PHILEMON",
+            "book": "PHILIPPIANS",
             "verses": [
               {
                 "chapter": 1,
@@ -12406,7 +12406,7 @@
         "rawReading": "Phil 2:1-11 or 2:1-5",
         "reading": [
           {
-            "book": "PHILEMON",
+            "book": "PHILIPPIANS",
             "verses": [
               {
                 "chapter": 2,
@@ -12574,7 +12574,7 @@
         "rawReading": "Phil 4:6-9",
         "reading": [
           {
-            "book": "PHILEMON",
+            "book": "PHILIPPIANS",
             "verses": [
               {
                 "chapter": 4,
@@ -12722,7 +12722,7 @@
         "rawReading": "Phil 4:12-14, 19-20",
         "reading": [
           {
-            "book": "PHILEMON",
+            "book": "PHILIPPIANS",
             "verses": [
               {
                 "chapter": 4,
@@ -13117,15 +13117,15 @@
                 }
               },
               {
-                "chapter": 1,
+                "chapter": 2,
                 "verse": 8
               },
               {
-                "chapter": 1,
+                "chapter": 2,
                 "verse": 9
               },
               {
-                "chapter": 1,
+                "chapter": 2,
                 "verse": 10
               }
             ]
@@ -13992,7 +13992,7 @@
         "rawReading": "Jon 3:1-5, 10",
         "reading": [
           {
-            "book": "Jon",
+            "book": "JONAH",
             "verses": [
               {
                 "chapter": 3,
@@ -16024,7 +16024,7 @@
         "rawReading": "2 Kgs 4:42-44",
         "reading": [
           {
-            "book": "2Kgs",
+            "book": "2 KINGS",
             "verses": [
               {
                 "chapter": 4,
@@ -16356,7 +16356,7 @@
         "rawReading": "1 Kgs 19:4-8",
         "reading": [
           {
-            "book": "1Kgs",
+            "book": "1 KINGS",
             "verses": [
               {
                 "chapter": 19,
@@ -18268,7 +18268,7 @@
         "rawReading": "1 Kgs 17:10-16",
         "reading": [
           {
-            "book": "1Kgs",
+            "book": "1 KINGS",
             "verses": [
               {
                 "chapter": 17,
@@ -19846,7 +19846,7 @@
         "rawReading": "1 Kgs 8:41-43",
         "reading": [
           {
-            "book": "1Kgs",
+            "book": "1 KINGS",
             "verses": [
               {
                 "chapter": 8,
@@ -19978,7 +19978,7 @@
         "rawReading": "1 Kgs 17:17-24",
         "reading": [
           {
-            "book": "1Kgs",
+            "book": "1 KINGS",
             "verses": [
               {
                 "chapter": 17,
@@ -20382,7 +20382,7 @@
         "rawReading": "1 Kgs 19:16b, 19-21",
         "reading": [
           {
-            "book": "1Kgs",
+            "book": "1 KINGS",
             "verses": [
               {
                 "chapter": 19,
@@ -22089,7 +22089,45 @@
       },
       "second": {
         "rawReading": "Phlm 9-10, 12-17",
-        "reading": []
+        "reading": [
+          {
+            "book": "PHILEMON",
+            "verses": [
+              {
+                "chapter": 1,
+                "verse": 9
+              },
+              {
+                "chapter": 1,
+                "verse": 10
+              },
+              {
+                "chapter": 1,
+                "verse": 12
+              },
+              {
+                "chapter": 1,
+                "verse": 13
+              },
+              {
+                "chapter": 1,
+                "verse": 14
+              },
+              {
+                "chapter": 1,
+                "verse": 15
+              },
+              {
+                "chapter": 1,
+                "verse": 16
+              },
+              {
+                "chapter": 1,
+                "verse": 17
+              }
+            ]
+          }
+        ]
       },
       "gospel": {
         "rawReading": "Luke 14:25-33",
@@ -22857,7 +22895,7 @@
         "rawReading": "2 Kgs 5:14-17",
         "reading": [
           {
-            "book": "2Kgs",
+            "book": "2 KINGS",
             "verses": [
               {
                 "chapter": 5,
@@ -31167,19 +31205,19 @@
                 }
               },
               {
-                "chapter": 3,
+                "chapter": 4,
                 "verse": 3
               },
               {
-                "chapter": 3,
+                "chapter": 4,
                 "verse": 4
               },
               {
-                "chapter": 3,
+                "chapter": 4,
                 "verse": 5
               },
               {
-                "chapter": 3,
+                "chapter": 4,
                 "verse": 6
               }
             ]
@@ -37464,27 +37502,27 @@
                 }
               },
               {
-                "chapter": 13,
+                "chapter": 14,
                 "verse": 26
               },
               {
-                "chapter": 13,
+                "chapter": 14,
                 "verse": 27
               },
               {
-                "chapter": 13,
+                "chapter": 14,
                 "verse": 28
               },
               {
-                "chapter": 13,
+                "chapter": 14,
                 "verse": 29
               },
               {
-                "chapter": 13,
+                "chapter": 14,
                 "verse": 34
               },
               {
-                "chapter": 13,
+                "chapter": 14,
                 "verse": 35
               }
             ]
@@ -43808,7 +43846,7 @@
                 }
               },
               {
-                "chapter": 1,
+                "chapter": 2,
                 "verse": 11
               }
             ]
@@ -49980,7 +50018,7 @@
     "01-3-2": {
       "title": "First Wednesday of Ordinary Time",
       "first": {
-        "rawReading": "1 Sam 3:1-10, 19-22",
+        "rawReading": "1 Sam 3:1-10, 19-20",
         "reading": [
           {
             "book": "1 SAMUEL",
@@ -50032,14 +50070,6 @@
               {
                 "chapter": 3,
                 "verse": 20
-              },
-              {
-                "chapter": 3,
-                "verse": 21
-              },
-              {
-                "chapter": 3,
-                "verse": 22
               }
             ]
           }
@@ -52672,7 +52702,7 @@
         "rawReading": "1 Kgs 2:1-4, 10-12",
         "reading": [
           {
-            "book": "1Kgs",
+            "book": "1 KINGS",
             "verses": [
               {
                 "chapter": 2,
@@ -52930,7 +52960,7 @@
         "rawReading": "1 Kgs 3:4-13",
         "reading": [
           {
-            "book": "1Kgs",
+            "book": "1 KINGS",
             "verses": [
               {
                 "chapter": 3,
@@ -53049,7 +53079,7 @@
         "rawReading": "1 Kgs 8:1-7, 9-13",
         "reading": [
           {
-            "book": "1Kgs",
+            "book": "1 KINGS",
             "verses": [
               {
                 "chapter": 8,
@@ -53168,7 +53198,7 @@
         "rawReading": "1 Kgs 8:22-23, 27-30",
         "reading": [
           {
-            "book": "1Kgs",
+            "book": "1 KINGS",
             "verses": [
               {
                 "chapter": 8,
@@ -53299,7 +53329,7 @@
         "rawReading": "1 Kgs 10:1-10",
         "reading": [
           {
-            "book": "1Kgs",
+            "book": "1 KINGS",
             "verses": [
               {
                 "chapter": 10,
@@ -53438,7 +53468,7 @@
         "rawReading": "1 Kgs 11:4-13",
         "reading": [
           {
-            "book": "1Kgs",
+            "book": "1 KINGS",
             "verses": [
               {
                 "chapter": 11,
@@ -53565,7 +53595,7 @@
         "rawReading": "1 Kgs 11:29-32; 12:19",
         "reading": [
           {
-            "book": "1Kgs",
+            "book": "1 KINGS",
             "verses": [
               {
                 "chapter": 11,
@@ -53672,7 +53702,7 @@
         "rawReading": "1 Kgs 12:26-32; 13:33-34",
         "reading": [
           {
-            "book": "1Kgs",
+            "book": "1 KINGS",
             "verses": [
               {
                 "chapter": 12,
@@ -54933,7 +54963,7 @@
         ]
       },
       "responsal": {
-        "rawReading": "Ps 49:14-15ab, 15cd-16, 17-18, 19-22",
+        "rawReading": "Ps 49:14-15ab, 15cd-16, 17-18, 19-20",
         "reading": [
           {
             "book": "PSALMS",
@@ -54965,14 +54995,6 @@
               {
                 "chapter": 49,
                 "verse": 20
-              },
-              {
-                "chapter": 49,
-                "verse": 21
-              },
-              {
-                "chapter": 49,
-                "verse": 22
               }
             ]
           }
@@ -55165,7 +55187,7 @@
     "07-6-2": {
       "title": "Seventh Saturday of Ordinary Time",
       "first": {
-        "rawReading": "Jas 5:13-22",
+        "rawReading": "Jas 5:13-20",
         "reading": [
           {
             "book": "JAMES",
@@ -55201,14 +55223,6 @@
               {
                 "chapter": 5,
                 "verse": 20
-              },
-              {
-                "chapter": 5,
-                "verse": 21
-              },
-              {
-                "chapter": 5,
-                "verse": 22
               }
             ]
           }
@@ -55275,7 +55289,7 @@
         "rawReading": "1 Pet 1:3-9",
         "reading": [
           {
-            "book": "1 Pet",
+            "book": "1 PETER",
             "verses": [
               {
                 "chapter": 1,
@@ -55406,7 +55420,7 @@
         "rawReading": "1 Pet 1:10-16",
         "reading": [
           {
-            "book": "1 Pet",
+            "book": "1 PETER",
             "verses": [
               {
                 "chapter": 1,
@@ -55501,7 +55515,7 @@
         "rawReading": "1 Pet 1:18-25",
         "reading": [
           {
-            "book": "1 Pet",
+            "book": "1 PETER",
             "verses": [
               {
                 "chapter": 1,
@@ -55540,7 +55554,7 @@
         ]
       },
       "responsal": {
-        "rawReading": "Ps 147:12-13, 14-15, 19-22",
+        "rawReading": "Ps 147:12-13, 14-15, 19-20",
         "reading": [
           {
             "book": "PSALMS",
@@ -55568,14 +55582,6 @@
               {
                 "chapter": 147,
                 "verse": 20
-              },
-              {
-                "chapter": 147,
-                "verse": 21
-              },
-              {
-                "chapter": 147,
-                "verse": 22
               }
             ]
           }
@@ -55656,7 +55662,7 @@
         "rawReading": "1 Pet 2:2-5, 9-12",
         "reading": [
           {
-            "book": "1 Pet",
+            "book": "1 PETER",
             "verses": [
               {
                 "chapter": 2,
@@ -55767,7 +55773,7 @@
         "rawReading": "1 Pet 4:7-13",
         "reading": [
           {
-            "book": "1 Pet",
+            "book": "1 PETER",
             "verses": [
               {
                 "chapter": 4,
@@ -55908,7 +55914,41 @@
       "title": "Eighth Saturday of Ordinary Time",
       "first": {
         "rawReading": "Jude 17, 20b-25",
-        "reading": []
+        "reading": [
+          {
+            "book": "JUDE",
+            "verses": [
+              {
+                "chapter": 1,
+                "verse": 17
+              },
+              {
+                "chapter": 1,
+                "verse": 20
+              },
+              {
+                "chapter": 1,
+                "verse": 21
+              },
+              {
+                "chapter": 1,
+                "verse": 22
+              },
+              {
+                "chapter": 1,
+                "verse": 23
+              },
+              {
+                "chapter": 1,
+                "verse": 24
+              },
+              {
+                "chapter": 1,
+                "verse": 25
+              }
+            ]
+          }
+        ]
       },
       "responsal": {
         "rawReading": "Ps 63:2, 3-4, 5-6",
@@ -55987,7 +56027,7 @@
         "rawReading": "2 Pet 1:2-7",
         "reading": [
           {
-            "book": "2 Pet",
+            "book": "2 PETER",
             "verses": [
               {
                 "chapter": 1,
@@ -56114,7 +56154,7 @@
         "rawReading": "2 Pet 3:12-15a, 17-18",
         "reading": [
           {
-            "book": "2 Pet",
+            "book": "2 PETER",
             "verses": [
               {
                 "chapter": 3,
@@ -56685,7 +56725,7 @@
         "rawReading": "1 Kgs 17:1-6",
         "reading": [
           {
-            "book": "1Kgs",
+            "book": "1 KINGS",
             "verses": [
               {
                 "chapter": 17,
@@ -56824,7 +56864,7 @@
         "rawReading": "1 Kgs 17:7-16",
         "reading": [
           {
-            "book": "1Kgs",
+            "book": "1 KINGS",
             "verses": [
               {
                 "chapter": 17,
@@ -56939,7 +56979,7 @@
         "rawReading": "1 Kgs 18:20-39",
         "reading": [
           {
-            "book": "1Kgs",
+            "book": "1 KINGS",
             "verses": [
               {
                 "chapter": 18,
@@ -57090,7 +57130,7 @@
         "rawReading": "1 Kgs 18:41-46",
         "reading": [
           {
-            "book": "1Kgs",
+            "book": "1 KINGS",
             "verses": [
               {
                 "chapter": 18,
@@ -57193,7 +57233,7 @@
         "rawReading": "1 Kgs 19:9a, 11-16",
         "reading": [
           {
-            "book": "1Kgs",
+            "book": "1 KINGS",
             "verses": [
               {
                 "chapter": 19,
@@ -57300,7 +57340,7 @@
         "rawReading": "1 Kgs 19:19-21",
         "reading": [
           {
-            "book": "1Kgs",
+            "book": "1 KINGS",
             "verses": [
               {
                 "chapter": 19,
@@ -57395,7 +57435,7 @@
         "rawReading": "1 Kgs 21:1-16",
         "reading": [
           {
-            "book": "1Kgs",
+            "book": "1 KINGS",
             "verses": [
               {
                 "chapter": 21,
@@ -57538,7 +57578,7 @@
         "rawReading": "1 Kgs 21:17-29",
         "reading": [
           {
-            "book": "1Kgs",
+            "book": "1 KINGS",
             "verses": [
               {
                 "chapter": 21,
@@ -57673,7 +57713,7 @@
         "rawReading": "2 Kgs 2:1, 6-14",
         "reading": [
           {
-            "book": "2Kgs",
+            "book": "2 KINGS",
             "verses": [
               {
                 "chapter": 2,
@@ -57951,7 +57991,7 @@
         "rawReading": "2 Kgs 11:1-4, 9-18, 20",
         "reading": [
           {
-            "book": "2Kgs",
+            "book": "2 KINGS",
             "verses": [
               {
                 "chapter": 11,
@@ -58237,7 +58277,7 @@
         "rawReading": "2 Kgs 17:5-8, 13-15a, 18",
         "reading": [
           {
-            "book": "2Kgs",
+            "book": "2 KINGS",
             "verses": [
               {
                 "chapter": 17,
@@ -58344,7 +58384,7 @@
         "rawReading": "2 Kgs 19:9b-11, 14-21, 31-35a, 36",
         "reading": [
           {
-            "book": "2Kgs",
+            "book": "2 KINGS",
             "verses": [
               {
                 "chapter": 19,
@@ -58483,7 +58523,7 @@
         "rawReading": "2 Kgs 22:8-13; 23:1-3",
         "reading": [
           {
-            "book": "2Kgs",
+            "book": "2 KINGS",
             "verses": [
               {
                 "chapter": 22,
@@ -58610,7 +58650,7 @@
         "rawReading": "2 Kgs 24:8-17",
         "reading": [
           {
-            "book": "2Kgs",
+            "book": "2 KINGS",
             "verses": [
               {
                 "chapter": 24,
@@ -58749,7 +58789,7 @@
         "rawReading": "2 Kgs 25:1-12",
         "reading": [
           {
-            "book": "2Kgs",
+            "book": "2 KINGS",
             "verses": [
               {
                 "chapter": 25,
@@ -61217,7 +61257,7 @@
     "16-2-2": {
       "title": "Sixteenth Tuesday of Ordinary Time",
       "first": {
-        "rawReading": "Mic 7:14-15, 18-22",
+        "rawReading": "Mic 7:14-15, 18-20",
         "reading": [
           {
             "book": "MICAH",
@@ -61241,14 +61281,6 @@
               {
                 "chapter": 7,
                 "verse": 20
-              },
-              {
-                "chapter": 7,
-                "verse": 21
-              },
-              {
-                "chapter": 7,
-                "verse": 22
               }
             ]
           }
@@ -66291,7 +66323,7 @@
         ]
       },
       "responsal": {
-        "rawReading": "Ps 145:17-18, 19-22, 21",
+        "rawReading": "Ps 145:17-18, 19-20, 21",
         "reading": [
           {
             "book": "PSALMS",
@@ -66315,10 +66347,6 @@
               {
                 "chapter": 145,
                 "verse": 21
-              },
-              {
-                "chapter": 145,
-                "verse": 22
               }
             ]
           }
@@ -68166,7 +68194,53 @@
       "title": "Twenty-fifth Thursday of Ordinary Time",
       "first": {
         "rawReading": "Eccl/Qoh 1:2-11",
-        "reading": []
+        "reading": [
+          {
+            "book": "ECCLESIASTES",
+            "verses": [
+              {
+                "chapter": 1,
+                "verse": 2
+              },
+              {
+                "chapter": 1,
+                "verse": 3
+              },
+              {
+                "chapter": 1,
+                "verse": 4
+              },
+              {
+                "chapter": 1,
+                "verse": 5
+              },
+              {
+                "chapter": 1,
+                "verse": 6
+              },
+              {
+                "chapter": 1,
+                "verse": 7
+              },
+              {
+                "chapter": 1,
+                "verse": 8
+              },
+              {
+                "chapter": 1,
+                "verse": 9
+              },
+              {
+                "chapter": 1,
+                "verse": 10
+              },
+              {
+                "chapter": 1,
+                "verse": 11
+              }
+            ]
+          }
+        ]
       },
       "responsal": {
         "rawReading": "Ps 90:3-4, 5-6, 12-13, 14+17bc",
@@ -68239,7 +68313,57 @@
       "title": "Twenty-fifth Friday of Ordinary Time",
       "first": {
         "rawReading": "Eccl/Qoh 3:1-11",
-        "reading": []
+        "reading": [
+          {
+            "book": "ECCLESIASTES",
+            "verses": [
+              {
+                "chapter": 3,
+                "verse": 1
+              },
+              {
+                "chapter": 3,
+                "verse": 2
+              },
+              {
+                "chapter": 3,
+                "verse": 3
+              },
+              {
+                "chapter": 3,
+                "verse": 4
+              },
+              {
+                "chapter": 3,
+                "verse": 5
+              },
+              {
+                "chapter": 3,
+                "verse": 6
+              },
+              {
+                "chapter": 3,
+                "verse": 7
+              },
+              {
+                "chapter": 3,
+                "verse": 8
+              },
+              {
+                "chapter": 3,
+                "verse": 9
+              },
+              {
+                "chapter": 3,
+                "verse": 10
+              },
+              {
+                "chapter": 3,
+                "verse": 11
+              }
+            ]
+          }
+        ]
       },
       "responsal": {
         "rawReading": "Ps 144:1b+2abc, 3-4",
@@ -68304,7 +68428,53 @@
       "title": "Twenty-fifth Saturday of Ordinary Time",
       "first": {
         "rawReading": "Eccl/Qoh 11:9\u201412:8",
-        "reading": []
+        "reading": [
+          {
+            "book": "ECCLESIASTES",
+            "verses": [
+              {
+                "chapter": 11,
+                "verse": 9
+              },
+              {
+                "chapter": 11,
+                "verse": 10
+              },
+              {
+                "chapter": 12,
+                "verse": 1
+              },
+              {
+                "chapter": 12,
+                "verse": 2
+              },
+              {
+                "chapter": 12,
+                "verse": 3
+              },
+              {
+                "chapter": 12,
+                "verse": 4
+              },
+              {
+                "chapter": 12,
+                "verse": 5
+              },
+              {
+                "chapter": 12,
+                "verse": 6
+              },
+              {
+                "chapter": 12,
+                "verse": 7
+              },
+              {
+                "chapter": 12,
+                "verse": 8
+              }
+            ]
+          }
+        ]
       },
       "responsal": {
         "rawReading": "Ps 90:3-4, 5-6, 12-13, 14+17",
@@ -71819,7 +71989,7 @@
         "rawReading": "Phil 1:1-11",
         "reading": [
           {
-            "book": "PHILEMON",
+            "book": "PHILIPPIANS",
             "verses": [
               {
                 "chapter": 1,
@@ -71946,7 +72116,7 @@
         "rawReading": "Phil 1:18b-26",
         "reading": [
           {
-            "book": "PHILEMON",
+            "book": "PHILIPPIANS",
             "verses": [
               {
                 "chapter": 1,
@@ -72053,7 +72223,7 @@
         "rawReading": "Phil 2:1-4",
         "reading": [
           {
-            "book": "PHILEMON",
+            "book": "PHILIPPIANS",
             "verses": [
               {
                 "chapter": 2,
@@ -72128,7 +72298,7 @@
         "rawReading": "Phil 2:5-11",
         "reading": [
           {
-            "book": "PHILEMON",
+            "book": "PHILIPPIANS",
             "verses": [
               {
                 "chapter": 2,
@@ -72259,7 +72429,7 @@
         "rawReading": "Phil 2:12-18",
         "reading": [
           {
-            "book": "PHILEMON",
+            "book": "PHILIPPIANS",
             "verses": [
               {
                 "chapter": 2,
@@ -72374,7 +72544,7 @@
         "rawReading": "Phil 3:3-8a",
         "reading": [
           {
-            "book": "PHILEMON",
+            "book": "PHILIPPIANS",
             "verses": [
               {
                 "chapter": 3,
@@ -72497,7 +72667,7 @@
         "rawReading": "Phil 3:17\u20144:1",
         "reading": [
           {
-            "book": "PHILEMON",
+            "book": "PHILIPPIANS",
             "verses": [
               {
                 "chapter": 3,
@@ -72592,7 +72762,7 @@
         "rawReading": "Phil 4:10-19",
         "reading": [
           {
-            "book": "PHILEMON",
+            "book": "PHILIPPIANS",
             "verses": [
               {
                 "chapter": 4,
@@ -73082,7 +73252,77 @@
       "title": "Thirty-second Thursday of Ordinary Time",
       "first": {
         "rawReading": "Phlm 7-22",
-        "reading": []
+        "reading": [
+          {
+            "book": "PHILEMON",
+            "verses": [
+              {
+                "chapter": 1,
+                "verse": 7
+              },
+              {
+                "chapter": 1,
+                "verse": 8
+              },
+              {
+                "chapter": 1,
+                "verse": 9
+              },
+              {
+                "chapter": 1,
+                "verse": 10
+              },
+              {
+                "chapter": 1,
+                "verse": 11
+              },
+              {
+                "chapter": 1,
+                "verse": 12
+              },
+              {
+                "chapter": 1,
+                "verse": 13
+              },
+              {
+                "chapter": 1,
+                "verse": 14
+              },
+              {
+                "chapter": 1,
+                "verse": 15
+              },
+              {
+                "chapter": 1,
+                "verse": 16
+              },
+              {
+                "chapter": 1,
+                "verse": 17
+              },
+              {
+                "chapter": 1,
+                "verse": 18
+              },
+              {
+                "chapter": 1,
+                "verse": 19
+              },
+              {
+                "chapter": 1,
+                "verse": 20
+              },
+              {
+                "chapter": 1,
+                "verse": 21
+              },
+              {
+                "chapter": 1,
+                "verse": 22
+              }
+            ]
+          }
+        ]
       },
       "responsal": {
         "rawReading": "Ps 146:7, 8-9a, 9bc-10",
@@ -73151,7 +73391,37 @@
       "title": "Thirty-second Friday of Ordinary Time",
       "first": {
         "rawReading": "2 John 4-9",
-        "reading": []
+        "reading": [
+          {
+            "book": "2 JOHN",
+            "verses": [
+              {
+                "chapter": 1,
+                "verse": 4
+              },
+              {
+                "chapter": 1,
+                "verse": 5
+              },
+              {
+                "chapter": 1,
+                "verse": 6
+              },
+              {
+                "chapter": 1,
+                "verse": 7
+              },
+              {
+                "chapter": 1,
+                "verse": 8
+              },
+              {
+                "chapter": 1,
+                "verse": 9
+              }
+            ]
+          }
+        ]
       },
       "responsal": {
         "rawReading": "Ps 119:1, 2, 10, 11, 17, 18",
@@ -73252,7 +73522,29 @@
       "title": "Thirty-second Saturday of Ordinary Time",
       "first": {
         "rawReading": "3 John 5-8",
-        "reading": []
+        "reading": [
+          {
+            "book": "3 JOHN",
+            "verses": [
+              {
+                "chapter": 1,
+                "verse": 5
+              },
+              {
+                "chapter": 1,
+                "verse": 6
+              },
+              {
+                "chapter": 1,
+                "verse": 7
+              },
+              {
+                "chapter": 1,
+                "verse": 8
+              }
+            ]
+          }
+        ]
       },
       "responsal": {
         "rawReading": "Ps 112:1-2, 3-4, 5-6",
@@ -76017,7 +76309,7 @@
         "rawReading": "1 Pet 3:18-22",
         "reading": [
           {
-            "book": "1 Pet",
+            "book": "1 PETER",
             "verses": [
               {
                 "chapter": 3,
@@ -77013,7 +77305,7 @@
         "rawReading": "Phil 3:17\u20134:1 or 3:20\u20134:1",
         "reading": [
           {
-            "book": "PHILEMON",
+            "book": "PHILIPPIANS",
             "verses": [
               {
                 "chapter": 3,
@@ -77545,7 +77837,7 @@
         "rawReading": "Phil 3:8-14",
         "reading": [
           {
-            "book": "PHILEMON",
+            "book": "PHILIPPIANS",
             "verses": [
               {
                 "chapter": 3,
@@ -77921,7 +78213,7 @@
         "rawReading": "Phil 2:6-11",
         "reading": [
           {
-            "book": "PHILEMON",
+            "book": "PHILIPPIANS",
             "verses": [
               {
                 "chapter": 2,
@@ -78045,7 +78337,7 @@
         "rawReading": "Phil 2:6-11",
         "reading": [
           {
-            "book": "PHILEMON",
+            "book": "PHILIPPIANS",
             "verses": [
               {
                 "chapter": 2,
@@ -78169,7 +78461,7 @@
         "rawReading": "Phil 2:6-11",
         "reading": [
           {
-            "book": "PHILEMON",
+            "book": "PHILIPPIANS",
             "verses": [
               {
                 "chapter": 2,
@@ -80423,7 +80715,7 @@
         "rawReading": "2 Kgs 5:1-15a",
         "reading": [
           {
-            "book": "2Kgs",
+            "book": "2 KINGS",
             "verses": [
               {
                 "chapter": 5,
@@ -81201,33 +81493,33 @@
       },
       "responsal": null,
       "second": {
-        "rawReading": "Ps 26:1, 7-8a, 8b-9abc, 13-14",
+        "rawReading": "Ps 27:1, 7-8a, 8b-9abc, 13-14",
         "reading": [
           {
             "book": "PSALMS",
             "verses": [
               {
-                "chapter": 26,
+                "chapter": 27,
                 "verse": 1
               },
               {
-                "chapter": 26,
+                "chapter": 27,
                 "verse": 7
               },
               {
-                "chapter": 26,
+                "chapter": 27,
                 "verse": 8
               },
               {
-                "chapter": 26,
+                "chapter": 27,
                 "verse": 9
               },
               {
-                "chapter": 26,
+                "chapter": 27,
                 "verse": 13
               },
               {
-                "chapter": 26,
+                "chapter": 27,
                 "verse": 14
               }
             ]
@@ -82278,7 +82570,7 @@
         "rawReading": "2 Kgs 4:18b-21, 32-37",
         "reading": [
           {
-            "book": "2Kgs",
+            "book": "2 KINGS",
             "verses": [
               {
                 "chapter": 4,
@@ -85314,7 +85606,7 @@
         "rawReading": "1 Pet 1:3-9",
         "reading": [
           {
-            "book": "1 Pet",
+            "book": "1 PETER",
             "verses": [
               {
                 "chapter": 1,
@@ -85522,7 +85814,7 @@
         "rawReading": "1 Pet 1:17-21",
         "reading": [
           {
-            "book": "1 Pet",
+            "book": "1 PETER",
             "verses": [
               {
                 "chapter": 1,
@@ -85730,7 +86022,7 @@
         "rawReading": "1 Pet 2:20b-25",
         "reading": [
           {
-            "book": "1 Pet",
+            "book": "1 PETER",
             "verses": [
               {
                 "chapter": 2,
@@ -85890,7 +86182,7 @@
         "rawReading": "1 Pet 2:4-9",
         "reading": [
           {
-            "book": "1 Pet",
+            "book": "1 PETER",
             "verses": [
               {
                 "chapter": 2,
@@ -86074,7 +86366,7 @@
         "rawReading": "1 Pet 3:15-18",
         "reading": [
           {
-            "book": "1 Pet",
+            "book": "1 PETER",
             "verses": [
               {
                 "chapter": 3,
@@ -86350,7 +86642,7 @@
         "rawReading": "1 Pet 4:13-16",
         "reading": [
           {
-            "book": "1 Pet",
+            "book": "1 PETER",
             "verses": [
               {
                 "chapter": 4,
@@ -96215,7 +96507,7 @@
         "rawReading": "1 Pet 1:8-12",
         "reading": [
           {
-            "book": "1 Pet",
+            "book": "1 PETER",
             "verses": [
               {
                 "chapter": 1,
@@ -96851,7 +97143,7 @@
         "rawReading": "2 Peter 1:16-19",
         "reading": [
           {
-            "book": "2Pet",
+            "book": "2 PETER",
             "verses": [
               {
                 "chapter": 1,
@@ -97265,7 +97557,7 @@
         "rawReading": "Phil 2:6-11",
         "reading": [
           {
-            "book": "PHILEMON",
+            "book": "PHILIPPIANS",
             "verses": [
               {
                 "chapter": 2,
@@ -98019,7 +98311,7 @@
             ]
           },
           {
-            "book": "PHILEMON",
+            "book": "PHILIPPIANS",
             "verses": [
               {
                 "chapter": 3,
@@ -99061,7 +99353,7 @@
         "rawReading": "Phil 2:1-11",
         "reading": [
           {
-            "book": "PHILEMON",
+            "book": "PHILIPPIANS",
             "verses": [
               {
                 "chapter": 2,
@@ -99574,7 +99866,7 @@
         "rawReading": "1 Peter 3:14-17 (#716.8)",
         "reading": [
           {
-            "book": "1Pet",
+            "book": "1 PETER",
             "verses": [
               {
                 "chapter": 3,
@@ -100400,7 +100692,7 @@
         "rawReading": "1 Peter 4:7b-11 (#740.15)",
         "reading": [
           {
-            "book": "1Pet",
+            "book": "1 PETER",
             "verses": [
               {
                 "chapter": 4,
@@ -100495,7 +100787,7 @@
         "rawReading": "Wisdom 7:7-10, 15-16 (#725.2)",
         "reading": [
           {
-            "book": "Wisdom",
+            "book": "WISDOM",
             "verses": [
               {
                 "chapter": 7,
@@ -100598,7 +100890,7 @@
         "rawReading": "Phil 4:4-9 (#740.10)",
         "reading": [
           {
-            "book": "PHILEMON",
+            "book": "PHILIPPIANS",
             "verses": [
               {
                 "chapter": 4,
@@ -101161,7 +101453,7 @@
         "rawReading": "Songs 8:6-7 (#731.1)",
         "reading": [
           {
-            "book": "Songs",
+            "book": "SONG OF SOLOMON",
             "verses": [
               {
                 "chapter": 8,
@@ -101668,7 +101960,7 @@
         "rawReading": "1 Pet 5:1-4",
         "reading": [
           {
-            "book": "1 Pet",
+            "book": "1 PETER",
             "verses": [
               {
                 "chapter": 5,
@@ -101980,7 +102272,7 @@
         "rawReading": "Phil 3:8-14 (#740.9)",
         "reading": [
           {
-            "book": "PHILEMON",
+            "book": "PHILIPPIANS",
             "verses": [
               {
                 "chapter": 3,
@@ -102480,7 +102772,7 @@
         "rawReading": "1 Peter 4:7b-11 (#740.15)",
         "reading": [
           {
-            "book": "1Pet",
+            "book": "1 PETER",
             "verses": [
               {
                 "chapter": 4,
@@ -102801,7 +103093,7 @@
         "rawReading": "Phil 3:8-14 (#740.9)",
         "reading": [
           {
-            "book": "PHILEMON",
+            "book": "PHILIPPIANS",
             "verses": [
               {
                 "chapter": 3,
@@ -103784,7 +104076,7 @@
         "rawReading": "1 Pet 5:5b-14",
         "reading": [
           {
-            "book": "1 Pet",
+            "book": "1 PETER",
             "verses": [
               {
                 "chapter": 5,
@@ -105322,7 +105614,7 @@
         "rawReading": "Phil 4:4-9 (#740.10)",
         "reading": [
           {
-            "book": "PHILEMON",
+            "book": "PHILIPPIANS",
             "verses": [
               {
                 "chapter": 4,
@@ -105572,7 +105864,7 @@
         "rawReading": "Phil 4:4-9 (#740.10)",
         "reading": [
           {
-            "book": "PHILEMON",
+            "book": "PHILIPPIANS",
             "verses": [
               {
                 "chapter": 4,
@@ -106610,7 +106902,7 @@
         "rawReading": "2 Mac 7:1-2, 9-14 (#713.3)",
         "reading": [
           {
-            "book": "2 Mac",
+            "book": "2 MACCABEES",
             "verses": [
               {
                 "chapter": 7,
@@ -107288,7 +107580,7 @@
         "rawReading": "Phil 3:8-14 (#740.9)",
         "reading": [
           {
-            "book": "PHILEMON",
+            "book": "PHILIPPIANS",
             "verses": [
               {
                 "chapter": 3,
@@ -107506,7 +107798,7 @@
         "rawReading": "1 Peter 4:12-19 (#716.9)",
         "reading": [
           {
-            "book": "1Pet",
+            "book": "1 PETER",
             "verses": [
               {
                 "chapter": 4,
@@ -108576,7 +108868,7 @@
         "rawReading": "Jn 12:24-26 (#718.5)",
         "reading": [
           {
-            "book": "Jn",
+            "book": "JOHN",
             "verses": [
               {
                 "chapter": 12,
@@ -109061,7 +109353,7 @@
         "rawReading": "Zac 2:14-17 (#707.11)",
         "reading": [
           {
-            "book": "Zac",
+            "book": "ZECHARIAH",
             "verses": [
               {
                 "chapter": 2,
@@ -111212,7 +111504,7 @@
         "rawReading": "Phil 3:8-14 (#740.9)",
         "reading": [
           {
-            "book": "PHILEMON",
+            "book": "PHILIPPIANS",
             "verses": [
               {
                 "chapter": 3,
@@ -111410,7 +111702,7 @@
         "rawReading": "1 Peter 4:12-19 (#716.9)",
         "reading": [
           {
-            "book": "1Pet",
+            "book": "1 PETER",
             "verses": [
               {
                 "chapter": 4,
@@ -113093,7 +113385,7 @@
         "rawReading": "Micah 5:1-4a or Rom 8:28-30",
         "reading": [
           {
-            "book": "Micah",
+            "book": "MICAH",
             "verses": [
               {
                 "chapter": 5,
@@ -113912,7 +114204,7 @@
         "rawReading": "Songs 8:6-7 (#731.1)",
         "reading": [
           {
-            "book": "Songs",
+            "book": "SONG OF SOLOMON",
             "verses": [
               {
                 "chapter": 8,
@@ -114031,7 +114323,7 @@
         "rawReading": "Hebr 10:32-36 (#716.6)",
         "reading": [
           {
-            "book": "Hebr",
+            "book": "HEBREWS",
             "verses": [
               {
                 "chapter": 10,
@@ -114694,7 +114986,7 @@
         "rawReading": "1 Petr 3:14-17 (#716.8)",
         "reading": [
           {
-            "book": "1 Petr",
+            "book": "1 PETER",
             "verses": [
               {
                 "chapter": 3,
@@ -115800,7 +116092,7 @@
         "rawReading": "1 Petr 5:1-4 (#722.13)",
         "reading": [
           {
-            "book": "1 Petr",
+            "book": "1 PETER",
             "verses": [
               {
                 "chapter": 5,
@@ -116117,7 +116409,7 @@
         "rawReading": "Phil 3:17\u20144:1",
         "reading": [
           {
-            "book": "PHILEMON",
+            "book": "PHILIPPIANS",
             "verses": [
               {
                 "chapter": 3,
@@ -116937,7 +117229,7 @@
         "rawReading": "Phil 4:4-9 (#740.10)",
         "reading": [
           {
-            "book": "PHILEMON",
+            "book": "PHILIPPIANS",
             "verses": [
               {
                 "chapter": 4,
@@ -118728,7 +119020,7 @@
         "rawReading": "Is 6:1-8 (#719.4)",
         "reading": [
           {
-            "book": "Is",
+            "book": "ISAIAH",
             "verses": [
               {
                 "chapter": 6,

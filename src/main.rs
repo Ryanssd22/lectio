@@ -1,9 +1,7 @@
 use std::fs;
 use std::io;
 // use std::io::Write;
-use std::process::{Command, Stdio};
 use std::collections::HashMap;
-use serde::{Deserialize};
 use clap::{Parser, Subcommand, CommandFactory};
 use chrono::prelude::*;
 use chrono::NaiveDate;
@@ -18,7 +16,7 @@ mod config;
 use crate::config::get_storage_path;
 
 mod generate_liturgy;
-use generate_liturgy::{LiturgyGenerator, LiturgicalSeason, search_bible, Readings, Reading, Verses, Verse, RangeEnd};
+use generate_liturgy::{LiturgyGenerator, LiturgicalSeason, search_bible, Readings, Reading};
 
 #[derive(Parser, Debug)]
 #[command(version, about, long_about = None)]
@@ -74,7 +72,34 @@ async fn run_bible_scrape(translation: &str) -> Result<(), Box<dyn std::error::E
     for (book, _) in &*biblescrape::BOOKS {
         books.push(*book);
     }
-    let results = downloader.download_books_concurrent(books, translation).await?;
+    let (results, failed_books) = downloader.download_books_concurrent(books, translation).await?;
+
+    let bibles_path = get_storage_path().join("bibles/");
+    let file_path = bibles_path.join(format!("{}.txt", translation));
+
+    if results.is_empty() {
+        eprintln!("{} No books could be downloaded for {translation}", "Error:".red());
+        return Ok(());
+    }
+
+    if !failed_books.is_empty() {
+        eprintln!("\n{} {} book(s) failed to download:", "Warning:".red(), failed_books.len());
+        for book in &failed_books {
+            eprintln!("  - {book}");
+        }
+        // Don't replace an existing bible with one that has fewer books
+        let existing_books = fs::read_to_string(&file_path)
+            .map(|text| text.lines()
+                .filter(|line| !line.is_empty() && !generate_liturgy::is_verse_line(line))
+                .count())
+            .unwrap_or(0);
+        if existing_books > results.len() {
+            eprintln!("Kept the existing {:#?} ({existing_books} books) instead of this download ({} books). Run the install again to retry.",
+                file_path, results.len());
+            return Ok(());
+        }
+        eprintln!("Saving without those books. Run the install again to retry.");
+    }
 
     let mut bible_string = String::new();
     for (book, text) in results {
@@ -84,9 +109,7 @@ async fn run_bible_scrape(translation: &str) -> Result<(), Box<dyn std::error::E
         }
     }
 
-    let bibles_path = get_storage_path().join("bibles/");
     fs::create_dir_all(&bibles_path)?;
-    let file_path = bibles_path.join(format!("{}.txt", translation));
     fs::write(&file_path, bible_string)?;
 
     println!("Saved in {:#?}", bibles_path);
@@ -146,7 +169,7 @@ fn run_lectio() {
             search_bible(&bible, &mut chosen_liturgy);
             println!("{:#?}", chosen_liturgy);
         } else {
-            for (date, liturgy) in &mut liturgy_json {
+            for (_date, liturgy) in &mut liturgy_json {
                 // println!("{:#?}", liturgy);
                 // print!(".");
                 search_bible(&bible, liturgy);
@@ -249,7 +272,7 @@ fn today_date() -> String {
     return local.format("%Y-%m-%d").to_string();
 }
 
-fn print_reading(reading_option: Option<Reading>, title: &str, season: &LiturgicalSeason) {
+fn print_reading(reading_option: Option<Reading>, title: &str, _season: &LiturgicalSeason) {
     if let Some(reading) = reading_option {
         let formatted_title = &format!("{} {}", title.bold(), format!("({})", reading.raw_reading).italic()).underline();
         println!("{}", formatted_title);
@@ -261,15 +284,21 @@ fn print_reading(reading_option: Option<Reading>, title: &str, season: &Liturgic
             }
             let mut full_verse = String::new();
             for verse in &verses.verses {
+                // Verses this translation doesn't number (e.g. some of Sirach) are skipped
                 if let Some(verse_translation) = &verse.translation {
+                    if verse_translation.is_empty() {
+                        continue;
+                    }
                     let formatted_verse = match format_verse(verse_translation) {
                         Ok(content) => content,
                         Err(_) => verse_translation.clone(),
                     };
                     full_verse.push_str(&format!("{} ", &formatted_verse));
-                } else {
-                    print!("{} {}:{} not found", verses.book, &verse.chapter, &verse.verse);
-                    break;
+                }
+            }
+            if full_verse.is_empty() {
+                if let Some(first) = verses.verses.first() {
+                    print!("{} {}:{} not found", verses.book, first.chapter, first.verse);
                 }
             }
             let wrapped_text = textwrap::fill(&full_verse, 70);
@@ -316,6 +345,7 @@ fn read_bible(translation:&str) -> io::Result<String> {
 }
 
 // Reads a date in a liturgy and parses it into a struct
+#[allow(dead_code)]
 fn read_liturgy(year:i32) -> Result<String, std::io::Error> {
     // let liturgy_path = format!("./liturgies/liturgy{}.json",year);
     let liturgy_path = get_storage_path().join("liturgies").join(format!("liturgy{}.json", year));

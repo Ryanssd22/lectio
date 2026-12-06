@@ -7,9 +7,6 @@ use inflector::Inflector;
 use number_names::{ordinal};
 use std::collections::HashMap;
 use std::env;
-use std::fs;
-use std::path::Path;
-use once_cell::sync::Lazy;
 use regex::Regex;
 
 use crate::config::get_storage_path;
@@ -62,6 +59,7 @@ struct Calendar {
     easter: NaiveDate,
     pentecost: NaiveDate,
     advent_start: NaiveDate,
+    #[allow(dead_code)]
     weeks_before_lent: u8,
     pentecost_start_ot: u8,
 }
@@ -76,6 +74,7 @@ pub enum LiturgicalSeason {
 }
 
 impl LiturgicalSeason {
+    #[allow(dead_code)]
     fn as_str(&self) -> &'static str {
         match self {
             Self::Christmas => "CHRISTMAS",
@@ -703,6 +702,7 @@ impl LiturgyGenerator {
         Ok((parsed_liturgy, parsed_seasons))
     }
 
+    #[allow(dead_code)]
     pub fn save_to_files(&self) -> Result<(), Box<dyn std::error::Error>> {
         let (liturgy, seasons) = self.generate()?;
         
@@ -922,6 +922,15 @@ pub mod calendar_utils {
 
 
 // Searches bible for verses to complete Liturgy 
+// True for "chapter:verse text" lines, false for book headers like "1 KINGS"
+pub fn is_verse_line(line: &str) -> bool {
+    let index = line.split(' ').next().unwrap_or("");
+    match index.split_once(':') {
+        Some((chapter, verse)) => chapter.parse::<u32>().is_ok() && verse.parse::<u32>().is_ok(),
+        None => false,
+    }
+}
+
 pub fn search_bible(bible:&str, liturgy:&mut Vec<Readings>) {
     for readings in liturgy {
         if let Some(reading) = &mut readings.first {
@@ -948,91 +957,80 @@ fn search_reading(bible:&str, reading:&mut Reading) {
     }
 }
 
-fn search_verses<'a>(bible:&'a str, verses:&mut Verses) -> Vec<String> {
-    let book = &verses.book;
+fn search_verses(bible: &str, verses: &mut Verses) -> Vec<String> {
     let bible_lines: Vec<&str> = bible.lines().collect();
-    let book_start = match bible_lines.clone().into_iter().position(|line| line == book) {
+    let book_start = match bible_lines.iter().position(|line| *line == verses.book) {
         Some(content) => content,
-        None => {return Vec::new();},
+        None => return Vec::new(),
     };
+
+    // Every (chapter, verse, text) of this book, stopping at the next book header
+    let mut book_verses: Vec<(u32, u32, &str)> = Vec::new();
+    for line in bible_lines.iter().skip(book_start + 1) {
+        if line.is_empty() {
+            continue;
+        }
+        if !is_verse_line(line) {
+            break;
+        }
+        let (index, text) = line.split_once(' ').unwrap_or((*line, ""));
+        if let Some((chapter, verse)) = index.split_once(':') {
+            if let (Ok(chapter), Ok(verse)) = (chapter.parse::<u32>(), verse.parse::<u32>()) {
+                book_verses.push((chapter, verse, text));
+            }
+        }
+    }
+
+    let end_asterisk_regex = Regex::new(r"\s*\*[^*]*\*$").unwrap();
+    let clean = |text: &str| end_asterisk_regex.replace_all(text, "").trim().to_string();
+
     let mut result: Vec<String> = Vec::new();
     let mut new_verses_vector: Vec<Verse> = Vec::new();
 
-    for verse in &mut verses.verses {
-        let chapter = verse.chapter;
-        let verse_number = verse.verse;
-        let chapter_number = verse.chapter;
-        let mut book_index = bible_lines.iter().skip(book_start);
-        let end_asterisk_regex = Regex::new(r"\s*\*[^*]*\*$").unwrap();
-        // println!("Searching: {book}, {chapter}:{verse_number}");
-
+    // Keeps ranges and single verses together, in the order they're listed
+    for verse in &verses.verses {
         if let Some(range_end) = &verse.range_end {
-            // println!("RANGE END: {:#?}", range_end);
-            let end_chapter = range_end.chapter;
-            let end_verse = range_end.verse;
-
-            let mut start_reading = false;
-            loop {
-                let line = book_index.clone().collect::<Vec<&&str>>()[1];
-                // println!("{line}");
-                let line_split: Vec<&str> = line.split(':').collect();
-                let current_chapter = line_split[0].parse::<u32>().unwrap_or(0); 
-                if current_chapter == 0 {break;}
-                let (unparsed_current_verse, result) = line_split[1].split_once(' ').unwrap();
-
-                let result = end_asterisk_regex.replace_all(&result.to_string(), "").trim().to_string();
-
-                // let current_verse = space_split[0].parse::<u32>().unwrap();
-                let current_verse = unparsed_current_verse.parse::<u32>().unwrap();
-
-                if current_chapter == chapter_number && current_verse == verse_number {
-                    start_reading = true;
-                }
-                if start_reading {
-                    // println!("{:#?}", result);
-                    // println!("Current Chapter: {}", current_chapter);
-                    // println!("Current Verse: {}", current_verse);
-                    let new_verse = Verse {
-                        chapter: current_chapter,
-                        verse: current_verse,
-                        translation: Some(result.to_string()),
+            let first = (verse.chapter, verse.verse);
+            let last = (range_end.chapter, range_end.verse);
+            for &(chapter, verse_number, text) in &book_verses {
+                if (chapter, verse_number) >= first && (chapter, verse_number) <= last {
+                    let text = clean(text);
+                    result.push(text.clone());
+                    new_verses_vector.push(Verse {
+                        chapter,
+                        verse: verse_number,
+                        translation: Some(text),
                         range_end: None,
-                    };
-                    new_verses_vector.push(new_verse);
+                    });
                 }
-                // let current_chapter = book_index;
-                if current_chapter >= end_chapter && current_verse >= end_verse {
-                    break;
-                }
-                book_index.next();
             }
-
-            // println!("NEW VERSES: {:#?}", new_verses);
         } else {
-            for line in book_index {
-                if line.starts_with(&(chapter.to_string())) {
-                    let split_text: Vec<&str> = line.split(':').collect();
-                    if let Some(verse_text) = split_text.get(1) {
-                        if verse_text.starts_with(&(verse_number.to_string())) {
-                            let space_split = line.split_once(' ');
-                            let (_, verse_text) = space_split.unwrap_or(("", ""));
-                            let formatted_text = end_asterisk_regex.replace_all(verse_text, "").trim().to_string();
-                            result.push(formatted_text.clone());
-
-                            verse.translation = Some(formatted_text.to_string());
-                            break;
-                        }
-                    }
-                }
+            let mut found = book_verses
+                .iter()
+                .find(|(chapter, verse_number, _)| *chapter == verse.chapter && *verse_number == verse.verse)
+                .map(|(_, _, text)| clean(text));
+            // Some translations fold a verse into its neighbour or leave it
+            // unnumbered (e.g. NABRE Sirach 1:5, Psalm 2:12). If later verses of
+            // the chapter exist, treat it as covered with no text of its own.
+            if found.is_none()
+                && book_verses
+                    .iter()
+                    .any(|(chapter, verse_number, _)| *chapter == verse.chapter && *verse_number > verse.verse)
+            {
+                found = Some(String::new());
             }
+            if let Some(text) = &found {
+                result.push(text.clone());
+            }
+            new_verses_vector.push(Verse {
+                chapter: verse.chapter,
+                verse: verse.verse,
+                translation: found,
+                range_end: None,
+            });
         }
-
     }
 
-    if !new_verses_vector.is_empty() {
-        verses.verses = new_verses_vector;
-    }
-    // println!("{:#?}", result);
-    
-    return result;
+    verses.verses = new_verses_vector;
+    result
 }

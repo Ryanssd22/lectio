@@ -4,10 +4,11 @@ use regex::Regex;
 use std::collections::HashMap;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
+use tokio::sync::Semaphore;
 use std::time::Duration;
 use once_cell::sync::Lazy;
 use colored::Colorize;
-use anyhow::Result;
+use anyhow::{anyhow, Result};
 use tokio;
 use futures::future::join_all;
 
@@ -110,13 +111,13 @@ pub static BOOKS: Lazy<HashMap<&'static str, &'static str>> = Lazy::new(|| {
     m.insert("Ezra", "Ezra");
     m.insert("Nehemiah", "Neh");
     m.insert("Tobit", "Tob");
-    m.insert("Judith", "Judith");
+    m.insert("Judith", "Jdt");
     m.insert("Esther", "Esth");
     m.insert("Job", "Job");
     m.insert("Psalms", "Ps");
     m.insert("Proverbs", "Prov");
     m.insert("Ecclesiastes", "Eccl");
-    m.insert("Song of Solomon", "Cant");
+    m.insert("Song of Solomon", "Song");
     m.insert("Wisdom", "Wis");
     m.insert("Sirach", "Sir");
     m.insert("Isaiah", "Isa");
@@ -144,7 +145,7 @@ pub static BOOKS: Lazy<HashMap<&'static str, &'static str>> = Lazy::new(|| {
     m.insert("Luke", "Luke");
     m.insert("John", "John");
     m.insert("Acts", "Acts");
-    m.insert("Romans", "Mom");
+    m.insert("Romans", "Rom");
     m.insert("1 Corinthians", "1Cor");
     m.insert("2 Corinthians", "2Cor");
     m.insert("Galatians", "Gal");
@@ -175,6 +176,7 @@ pub struct BibleDownloader {
     stop_event: Arc<AtomicBool>,
 }
 
+#[allow(dead_code)]
 impl BibleDownloader {
     pub fn new() -> Self {
         Self {
@@ -194,11 +196,10 @@ impl BibleDownloader {
         let biblegateway_url = "https://www.biblegateway.com/passage/?search=";
         
         let mut chapter = 1;
-        let mut verse_count = 1;
         let mut output = String::new();
         
         let client = reqwest::Client::builder()
-            .timeout(Duration::from_secs(5))
+            .timeout(Duration::from_secs(20))
             .build()?;
 
         // Regex patterns for cleaning text
@@ -220,9 +221,8 @@ impl BibleDownloader {
                 biblegateway_url, book, chapter, translation
             );
 
-            match client.get(&full_url).send().await {
-                Ok(response) => {
-                    let page_text = response.text().await?;
+            match fetch_with_retry(&client, &full_url).await {
+                Ok(page_text) => {
 
                     // Test if book actually exists
                     if page_text.contains("No results found.") && chapter == 1 {
@@ -299,7 +299,6 @@ impl BibleDownloader {
                                                 output.push_str(&format!("\n{} {}", verse_index, self.clean(&parsed_verse)));
                                             }
 
-                                            verse_count += 1;
                                             old_verse_index = verse_index;
                                             break;
                                         }
@@ -313,11 +312,16 @@ impl BibleDownloader {
                     chapter += 1;
                 }
                 Err(e) => {
-                    eprintln!("Request failed: {}", e);
+                    // Don't keep a half-downloaded book: report it as failed
                     self.bible_progress.insert(book.to_string(), -1);
-                    break;
+                    return Err(anyhow!("{} chapter {}: {}", book, chapter, e));
                 }
             }
+        }
+
+        // Always end on a newline so the next book's header gets its own line
+        if !output.is_empty() && !output.ends_with('\n') {
+            output.push('\n');
         }
 
         println!("{:>13} {}", "Downloaded".green(), book);
@@ -350,20 +354,29 @@ impl BibleDownloader {
         &mut self,
         books: Vec<&str>,
         translation: &str,
-    ) -> Result<HashMap<String, String>> {
+    ) -> Result<(HashMap<String, String>, Vec<String>)> {
         let mut futures = Vec::new();
+        // Limit simultaneous downloads so BibleGateway doesn't time out / throttle us
+        let semaphore = Arc::new(Semaphore::new(MAX_CONCURRENT_BOOKS));
         
         // Create futures for each book download
         for book in books {
             let book_owned = book.to_string();
             let translation_owned = translation.to_string();
             let stop_event = Arc::clone(&self.stop_event);
+            let semaphore = Arc::clone(&semaphore);
             
             let future = tokio::spawn(async move {
+                let _permit = match semaphore.acquire_owned().await {
+                    Ok(permit) => permit,
+                    Err(e) => return Err((book_owned.clone(), anyhow!("{}: {}", book_owned, e))),
+                };
                 let mut downloader = BibleDownloader::new();
                 downloader.stop_event = stop_event;
-                downloader.download_book(&book_owned, &translation_owned).await
-                    .map(|content| (book_owned, content))
+                match downloader.download_book(&book_owned, &translation_owned).await {
+                    Ok(content) => Ok((book_owned, content)),
+                    Err(e) => Err((book_owned, e)),
+                }
             });
             
             futures.push(future);
@@ -372,18 +385,56 @@ impl BibleDownloader {
         // Wait for all downloads to complete
         let results = join_all(futures).await;
         let mut downloaded_books = HashMap::new();
+        let mut failed_books = Vec::new();
         
         for result in results {
             match result {
                 Ok(Ok((book_name, content))) => {
+                    // A book with no verses means the page or its verse classes didn't match
+                    if content.lines().all(|line| line.trim().is_empty()) {
+                        eprintln!("{:>13} {} (no verses found)", "Failed".red(), book_name);
+                        failed_books.push(book_name);
+                        continue;
+                    }
                     downloaded_books.insert(book_name.clone(), content.clone());
                     self.raw_bible.insert(book_name, content);
                 }
-                Ok(Err(e)) => eprintln!("Failed to download book: {}", e),
+                Ok(Err((book_name, e))) => {
+                    eprintln!("{:>13} {}", "Failed".red(), e);
+                    failed_books.push(book_name);
+                }
                 Err(e) => eprintln!("Task failed: {}", e),
             }
         }
         
-        Ok(downloaded_books)
+        failed_books.sort();
+        Ok((downloaded_books, failed_books))
     }
+}
+
+const MAX_CONCURRENT_BOOKS: usize = 6;
+const MAX_ATTEMPTS: u32 = 4;
+
+// Fetches a page, retrying on network errors and non-success status codes
+async fn fetch_with_retry(client: &reqwest::Client, url: &str) -> Result<String> {
+    let mut last_error = anyhow!("no attempts made");
+    for attempt in 1..=MAX_ATTEMPTS {
+        match client.get(url).send().await {
+            // Only retry on throttling / server errors; other pages (e.g. a
+            // "No results found." page past the last chapter) are returned as-is
+            Ok(response) if !(response.status().is_server_error()
+                || response.status() == reqwest::StatusCode::TOO_MANY_REQUESTS) => {
+                match response.text().await {
+                    Ok(text) => return Ok(text),
+                    Err(e) => last_error = anyhow!(e),
+                }
+            }
+            Ok(response) => last_error = anyhow!("HTTP {}", response.status()),
+            Err(e) => last_error = anyhow!(e),
+        }
+        if attempt < MAX_ATTEMPTS {
+            tokio::time::sleep(Duration::from_secs(2u64.pow(attempt))).await;
+        }
+    }
+    Err(anyhow!("failed after {} attempts: {}", MAX_ATTEMPTS, last_error))
 }

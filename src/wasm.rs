@@ -4,7 +4,6 @@ use generate_liturgy::{LiturgyGenerator, LiturgicalSeason, search_bible, Reading
 use wasm_bindgen::prelude::*;
 use std::collections::HashMap;
 use serde::{Deserialize, Serialize};
-use chrono::{NaiveDate};
 
 // Built in bible translations
 // static NABRE: &str = include_str!(concat!(env!("CARGO_MANIFEST_DIR"), "/data/bibles/NABRE.txt"));
@@ -47,7 +46,7 @@ pub fn wasm_generate_liturgy(date: &str, bible: &str) -> String {
 
     let serialized_liturgy = match serde_json::to_string_pretty(&liturgy_and_season) {
         Ok(liturgy) => liturgy,
-        Err(e) => return "".to_string(),
+        Err(_) => return "".to_string(),
     };
     println!("{}", serialized_liturgy);
     return serialized_liturgy;
